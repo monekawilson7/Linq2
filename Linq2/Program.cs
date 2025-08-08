@@ -44,6 +44,16 @@ namespace Linq2
             {
                 Console.WriteLine($"{item.customerName} : { item.OrderCount}");
             }
+            Console.WriteLine("---------");
+            #endregion
+            #region 3
+            var catCount = pList.GroupBy(p => p.Category).Select(g => new
+            {
+                Category = g.Key,
+                ProductCount = g.Count()
+            });
+            foreach(var item in catCount)
+                Console.WriteLine($"{item.Category} : {item.ProductCount}");
             #endregion
             #endregion
         }
