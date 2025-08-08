@@ -66,7 +66,8 @@ namespace Linq2
             Console.WriteLine(totalChars);
             #endregion
             #region 6
-
+            int shortenword = words.Min(words => words.Length);
+            Console.WriteLine(shortenword);
             #endregion
             #region 7
 
