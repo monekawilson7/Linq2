@@ -33,6 +33,18 @@ namespace Linq2
             int countOdd = array.Count(n=> n%2 !=0);
             Console.WriteLine(countOdd);
             #endregion
+            #region 2
+            var customers = ListGenerators.CustomerList;
+            var customerOrders = customers.Select(c => new
+            {
+                customerName = c.CustomerName,
+                OrderCount = c.Orders.Count()
+            });
+            foreach (var item in customerOrders)
+            {
+                Console.WriteLine($"{item.customerName} : { item.OrderCount}");
+            }
+            #endregion
             #endregion
         }
     }
