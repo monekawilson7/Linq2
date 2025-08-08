@@ -27,6 +27,13 @@ namespace Linq2
             Console.WriteLine(second);
             #endregion
             #endregion
+            #region  Aggregate Operator
+            #region 1
+            int[] array = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
+            int countOdd = array.Count(n=> n%2 !=0);
+            Console.WriteLine(countOdd);
+            #endregion
+            #endregion
         }
     }
 }
