@@ -164,6 +164,14 @@ namespace Linq2
             foreach (var item in commonFirstLetters)
                 Console.WriteLine(item);
             #endregion
+            #region 4
+            var productOnlyFirstLetters = (from p in pList
+                                      select p.ProductName[0]).Except
+                          (from c in customers
+                           select c.CustomerName[0]);
+            foreach (var item in productOnlyFirstLetters)
+                Console.WriteLine(item);
+            #endregion
             #endregion
         }
     }
