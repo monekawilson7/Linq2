@@ -1,5 +1,6 @@
 ﻿using ASSLINQ;
 using System;
+using System.IO;
 using System.Linq;
 
 namespace Linq2
@@ -60,7 +61,9 @@ namespace Linq2
             Console.WriteLine(arr2.Sum());
             #endregion
             #region 5
-
+            string[] words = File.ReadAllLines("dictionary_english.txt");
+            int totalChars = words.Sum(words => words.Length);
+            Console.WriteLine(totalChars);
             #endregion
             #region 6
 
@@ -80,7 +83,15 @@ namespace Linq2
                 Console.WriteLine($"{item.category} : {item.TotalInStock}");
             #endregion
             #region 10
-
+            var cheapestByCat = pList.GroupBy(p => p.Category).Select(g => new { 
+            Category = g.Key,
+            cheapestPrice = g.Min(p => p.UnitPrice)
+            });
+            Console.WriteLine("------");
+            foreach(var item in cheapestByCat)
+                Console.WriteLine($"{item.Category} : {item.cheapestPrice}");
+            #endregion
+            #region 11
             #endregion
             #endregion
         }

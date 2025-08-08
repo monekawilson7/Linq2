@@ -6,9 +6,17 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Update="Customers.xml">
+    <None Remove="Customers.xml" />
+    <None Remove="dictionary_english.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Customers.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
+    </Content>
+    <Content Include="dictionary_english.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
 </Project>
