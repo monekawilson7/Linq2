@@ -130,6 +130,16 @@ namespace Linq2
             foreach (var item in MostExpenPerCat)
                 Console.WriteLine($"{item.cat} - {item.productName}:{item.price}");
             #endregion
+            #region 14
+            var avgPerCat = from p in pList
+                            group p by p.Category into g
+                            select new { 
+                            cat = g.Key,
+                            avg = g.Average(p => p.UnitPrice)
+                            };
+            foreach(var item in avgPerCat)
+                Console.WriteLine($"{item.cat}:{item.avg}");
+            #endregion
             #endregion
         }
     }
