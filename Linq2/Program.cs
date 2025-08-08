@@ -172,6 +172,14 @@ namespace Linq2
             foreach (var item in productOnlyFirstLetters)
                 Console.WriteLine(item);
             #endregion
+            #region 5
+            var lastThreeChars = (from p in pList
+                                  select p.ProductName.Substring(p.ProductName.Length -3)).Concat
+                          (from c in customers
+                           select c.CustomerName.Substring(c.CustomerName.Length -3));
+            foreach (var item in lastThreeChars)
+                Console.WriteLine(item);
+            #endregion
             #endregion
         }
     }
