@@ -252,6 +252,24 @@ namespace Linq2
                 }
             }
             #endregion
+            #region 3
+            var result3 = from p in pList
+                          group p by p.Category into g
+                          where g.All(prod => prod.UnitsInStock > 0)
+                          select new
+                          {
+                              Category = g.Key,
+                              Products = g.ToList()
+                          };
+            foreach (var group in result3)
+            {
+                Console.WriteLine(group.Category);
+                foreach (var prod in group.Products)
+                {
+                    Console.WriteLine($"{prod.ProductName}:{prod.UnitsInStock}");
+                }
+            }
+            #endregion
             #endregion
         }
     }
