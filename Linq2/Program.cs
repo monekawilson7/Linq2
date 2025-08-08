@@ -190,6 +190,15 @@ namespace Linq2
             foreach (var item in first3OrdersFromWashington)
                 Console.WriteLine(item);
             #endregion
+            #region 2
+            var ExeptFrist2OrdersFromWashington = (from c in customers
+                                              where c.Region == "WA"
+                                              from o in c.Orders
+                                              select o).Skip(2);
+            foreach (var item in ExeptFrist2OrdersFromWashington)
+                Console.WriteLine(item);
+
+            #endregion
             #endregion
         }
     }
