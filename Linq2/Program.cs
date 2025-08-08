@@ -55,6 +55,33 @@ namespace Linq2
             foreach(var item in catCount)
                 Console.WriteLine($"{item.Category} : {item.ProductCount}");
             #endregion
+            #region 4
+            int[] arr2 = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
+            Console.WriteLine(arr2.Sum());
+            #endregion
+            #region 5
+
+            #endregion
+            #region 6
+
+            #endregion
+            #region 7
+
+            #endregion
+            #region 8
+
+            #endregion
+            #region 9
+            var totalInStockByCat = pList.GroupBy(p => p.Category).Select(g => new { 
+            category= g.Key,
+            TotalInStock = g.Sum(p => p.UnitsInStock)
+            });
+            foreach(var item in totalInStockByCat)
+                Console.WriteLine($"{item.category} : {item.TotalInStock}");
+            #endregion
+            #region 10
+
+            #endregion
             #endregion
         }
     }
