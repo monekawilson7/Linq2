@@ -199,6 +199,12 @@ namespace Linq2
                 Console.WriteLine(item);
 
             #endregion
+            #region 3
+            int[] numbers = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
+            var result2 = numbers.TakeWhile((num, Index) => num >= Index);
+            foreach (var item in result2)
+                Console.WriteLine(item);
+            #endregion
             #endregion
         }
     }
