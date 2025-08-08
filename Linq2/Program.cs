@@ -224,6 +224,17 @@ namespace Linq2
 
             #endregion
             #endregion
+            #region Quantifiers
+            #region 1
+            string[] paragraph = File.ReadAllLines("dictionary_english.txt");
+
+            bool hasEi = paragraph.Any(w => w.Contains("ei"));
+
+            Console.WriteLine(hasEi
+                ? "There is at least one word containing 'ei'."
+                : "No words contain 'ei'.");
+            #endregion
+            #endregion
         }
     }
 }
