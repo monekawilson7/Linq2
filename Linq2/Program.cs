@@ -148,6 +148,14 @@ namespace Linq2
             foreach (var item in uniqueCat)
                 Console.WriteLine(item);
             #endregion
+            #region 2
+            var uniqueFirstLetters= (from p in pList
+                                     select p.ProductName[0] ).Union
+                                     (from c in customers
+                                      select c.CustomerName[0]).Distinct();
+            foreach (var item in uniqueFirstLetters)
+                Console.WriteLine(item);
+            #endregion
             #endregion
         }
     }
