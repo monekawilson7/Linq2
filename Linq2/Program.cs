@@ -234,6 +234,24 @@ namespace Linq2
                 ? "There is at least one word containing 'ei'."
                 : "No words contain 'ei'.");
             #endregion
+            #region 2
+            var output2 = from p in pList
+                          group p by p.Category into g
+                          where g.Any(prod => prod.UnitsInStock == 0)
+                          select new
+                          {
+                              Category = g.Key,
+                              Products = g.ToList()
+                          };
+            foreach (var item in output2)
+            {
+                Console.WriteLine(item.Category);
+                foreach (var prod in item.Products)
+                {
+                    Console.WriteLine($"{prod.ProductName} : {prod.UnitsInStock}");
+                }
+            }
+            #endregion
             #endregion
         }
     }
