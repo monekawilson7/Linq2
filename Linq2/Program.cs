@@ -141,6 +141,14 @@ namespace Linq2
                 Console.WriteLine($"{item.cat}:{item.avg}");
             #endregion
             #endregion
+            #region Set Operators
+            #region 1
+            var uniqueCat = (from p in pList
+                            select p.Category).Distinct();
+            foreach (var item in uniqueCat)
+                Console.WriteLine(item);
+            #endregion
+            #endregion
         }
     }
 }
