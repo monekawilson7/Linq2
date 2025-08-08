@@ -10,9 +10,16 @@ namespace Linq2
         {
             #region Element Operators
             #region 1
-            var product = ListGenerators.ProductList;
-            var result = product.Where(p => p.UnitsInStock == 0).FirstOrDefault();
+            var pList = ListGenerators.ProductList;
+            var result = pList.Where(p => p.UnitsInStock == 0).FirstOrDefault();
             Console.WriteLine(result);
+            #endregion
+            #region 2
+            var product = pList.Where(p => p.UnitPrice > 1000).FirstOrDefault();
+            if (product != null)
+            Console.WriteLine(product);
+            else
+                Console.WriteLine("Not Found");
             #endregion
             #endregion
         }
