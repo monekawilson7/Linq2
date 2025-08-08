@@ -205,6 +205,12 @@ namespace Linq2
             foreach (var item in result2)
                 Console.WriteLine(item);
             #endregion
+            #region 4
+            int[] nums = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
+            var res = nums.SkipWhile(num => num %3 !=0);
+            foreach (var item in res)
+                Console.WriteLine(item);
+            #endregion
             #endregion
         }
     }
