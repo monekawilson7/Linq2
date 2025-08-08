@@ -211,6 +211,18 @@ namespace Linq2
             foreach (var item in res)
                 Console.WriteLine(item);
             #endregion
+            #region 5
+            int[] input = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
+
+            var output = numbers
+                .SkipWhile((num, idx) => num >= idx);
+
+            foreach (var n in output)
+            {
+                Console.WriteLine(n);
+            }
+
+            #endregion
             #endregion
         }
     }
