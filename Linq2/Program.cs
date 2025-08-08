@@ -70,10 +70,12 @@ namespace Linq2
             Console.WriteLine(shortenword);
             #endregion
             #region 7
-
+            int Longestword = words.Max(words => words.Length);
+            Console.WriteLine(Longestword);
             #endregion
             #region 8
-
+            double avgLength = words.Average(words => words.Length);
+            Console.WriteLine(avgLength);
             #endregion
             #region 9
             var totalInStockByCat = pList.GroupBy(p => p.Category).Select(g => new { 
@@ -93,6 +95,14 @@ namespace Linq2
                 Console.WriteLine($"{item.Category} : {item.cheapestPrice}");
             #endregion
             #region 11
+            var totalunitsPerCat = from p in pList
+                                   group p by p.Category into g
+                                   select new { 
+                                   Category = g.Key,
+                                   TotalInStock = g.Sum(p => p.UnitsInStock)
+                                   };
+            foreach(var item in totalunitsPerCat)
+                Console.WriteLine($"{item.Category}:{item.TotalInStock}");
             #endregion
             #endregion
         }
