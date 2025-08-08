@@ -21,6 +21,11 @@ namespace Linq2
             else
                 Console.WriteLine("Not Found");
             #endregion
+            #region 3
+            int[] arr = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
+            var second = arr.Where(n => n>5).Skip(1).FirstOrDefault();
+            Console.WriteLine(second);
+            #endregion
             #endregion
         }
     }
