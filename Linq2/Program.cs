@@ -156,6 +156,14 @@ namespace Linq2
             foreach (var item in uniqueFirstLetters)
                 Console.WriteLine(item);
             #endregion
+            #region 3
+            var commonFirstLetters = (from p in pList
+                                      select p.ProductName[0]).Intersect
+                                      (from c in customers
+                                       select c.CustomerName[0]);
+            foreach (var item in commonFirstLetters)
+                Console.WriteLine(item);
+            #endregion
             #endregion
         }
     }
