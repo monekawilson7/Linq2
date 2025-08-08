@@ -181,6 +181,16 @@ namespace Linq2
                 Console.WriteLine(item);
             #endregion
             #endregion
+            #region Partitioning Operators
+            #region 1
+            var first3OrdersFromWashington= (from c in customers
+                                             where c.Region == "WA"
+                                             from o in c.Orders
+                                             select o).Take(3);
+            foreach (var item in first3OrdersFromWashington)
+                Console.WriteLine(item);
+            #endregion
+            #endregion
         }
     }
 }
