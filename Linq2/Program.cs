@@ -115,6 +115,21 @@ namespace Linq2
             foreach (var item in mostExpensivePerCat)
                 Console.WriteLine($"{item.cat}:{item.mostExpensive}");
             #endregion
+            #region 13
+            var MostExpenPerCat = from p in pList
+                                  group p by p.Category into g
+                                  let maxPrice = g.Max(p => p.UnitPrice)
+                                  from p in g
+                                  where p.UnitPrice == maxPrice
+                                  select new { 
+                                  cat= g.Key,
+                                  productName = p.ProductName,
+                                  price = p.UnitPrice
+
+                                  };
+            foreach (var item in MostExpenPerCat)
+                Console.WriteLine($"{item.cat} - {item.productName}:{item.price}");
+            #endregion
             #endregion
         }
     }
