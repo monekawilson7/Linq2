@@ -302,8 +302,8 @@ namespace Linq2
                 word => string.Concat(word.OrderBy(c => c))
                 );
             foreach (var group in strGroups)
-            { 
-            foreach (var word in group)
+            {
+                foreach (var word in group)
                     Console.WriteLine(word);
                 Console.WriteLine("...");
             }
@@ -314,6 +314,15 @@ namespace Linq2
             var productNames = pList.Select(p => p.ProductName);
             foreach (var Name in productNames)
                 Console.WriteLine(Name);
+            #endregion
+            #region 2
+            String[] mixedWords = { "aPPLE", "BlUeBeRrY", "cHeRry" };
+            var wordCases = mixedWords.Select(word => new { 
+            Upper = word.ToUpper(),
+            Lower = word.ToLower(),
+            });
+            foreach (var word in wordCases)
+                Console.WriteLine($"Uppercase: {word.Upper}, Lowercase: {word.Lower}");
             #endregion
             #endregion
         }
