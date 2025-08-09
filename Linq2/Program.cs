@@ -309,6 +309,13 @@ namespace Linq2
             }
             #endregion
             #endregion
+            #region Transformation Operators
+            #region 1
+            var productNames = pList.Select(p => p.ProductName);
+            foreach (var Name in productNames)
+                Console.WriteLine(Name);
+            #endregion
+            #endregion
         }
     }
 }
