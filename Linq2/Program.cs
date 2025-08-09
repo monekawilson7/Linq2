@@ -335,6 +335,17 @@ namespace Linq2
             foreach(var item in projectionResult)
                 Console.WriteLine($"Name: {item.ProductName}, Category: {item.Category}, Price: {item.UnitPrice}, Stock: {item.UnitsInStock}");
             #endregion
+            #region 4
+            int[] numArr = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
+            var equals = numArr.Select((value, index) => new
+            {
+                number  = value,
+                place = (value == index)
+            });
+            Console.WriteLine("Number: In-place?");
+            foreach (var item in equals)
+                Console.WriteLine($"{item.number}: {item.place}");
+            #endregion
             #endregion
         }
     }
