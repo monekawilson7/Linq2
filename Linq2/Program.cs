@@ -19,20 +19,20 @@ namespace Linq2
             #region 2
             var product = pList.Where(p => p.UnitPrice > 1000).FirstOrDefault();
             if (product != null)
-            Console.WriteLine(product);
+                Console.WriteLine(product);
             else
                 Console.WriteLine("Not Found");
             #endregion
             #region 3
             int[] arr = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
-            var second = arr.Where(n => n>5).Skip(1).FirstOrDefault();
+            var second = arr.Where(n => n > 5).Skip(1).FirstOrDefault();
             Console.WriteLine(second);
             #endregion
             #endregion
             #region  Aggregate Operator
             #region 1
             int[] array = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
-            int countOdd = array.Count(n=> n%2 !=0);
+            int countOdd = array.Count(n => n % 2 != 0);
             Console.WriteLine(countOdd);
             #endregion
             #region 2
@@ -54,7 +54,7 @@ namespace Linq2
                 Category = g.Key,
                 ProductCount = g.Count()
             });
-            foreach(var item in catCount)
+            foreach (var item in catCount)
                 Console.WriteLine($"{item.Category} : {item.ProductCount}");
             #endregion
             #region 4
@@ -79,30 +79,30 @@ namespace Linq2
             Console.WriteLine(avgLength);
             #endregion
             #region 9
-            var totalInStockByCat = pList.GroupBy(p => p.Category).Select(g => new { 
-            category= g.Key,
-            TotalInStock = g.Sum(p => p.UnitsInStock)
+            var totalInStockByCat = pList.GroupBy(p => p.Category).Select(g => new {
+                category = g.Key,
+                TotalInStock = g.Sum(p => p.UnitsInStock)
             });
-            foreach(var item in totalInStockByCat)
+            foreach (var item in totalInStockByCat)
                 Console.WriteLine($"{item.category} : {item.TotalInStock}");
             #endregion
             #region 10
-            var cheapestByCat = pList.GroupBy(p => p.Category).Select(g => new { 
-            Category = g.Key,
-            cheapestPrice = g.Min(p => p.UnitPrice)
+            var cheapestByCat = pList.GroupBy(p => p.Category).Select(g => new {
+                Category = g.Key,
+                cheapestPrice = g.Min(p => p.UnitPrice)
             });
             Console.WriteLine("------");
-            foreach(var item in cheapestByCat)
+            foreach (var item in cheapestByCat)
                 Console.WriteLine($"{item.Category} : {item.cheapestPrice}");
             #endregion
             #region 11
             var totalunitsPerCat = from p in pList
                                    group p by p.Category into g
-                                   select new { 
-                                   Category = g.Key,
-                                   TotalInStock = g.Sum(p => p.UnitsInStock)
+                                   select new {
+                                       Category = g.Key,
+                                       TotalInStock = g.Sum(p => p.UnitsInStock)
                                    };
-            foreach(var item in totalunitsPerCat)
+            foreach (var item in totalunitsPerCat)
                 Console.WriteLine($"{item.Category}:{item.TotalInStock}");
             #endregion
             #region 12
@@ -122,10 +122,10 @@ namespace Linq2
                                   let maxPrice = g.Max(p => p.UnitPrice)
                                   from p in g
                                   where p.UnitPrice == maxPrice
-                                  select new { 
-                                  cat= g.Key,
-                                  productName = p.ProductName,
-                                  price = p.UnitPrice
+                                  select new {
+                                      cat = g.Key,
+                                      productName = p.ProductName,
+                                      price = p.UnitPrice
 
                                   };
             foreach (var item in MostExpenPerCat)
@@ -134,24 +134,24 @@ namespace Linq2
             #region 14
             var avgPerCat = from p in pList
                             group p by p.Category into g
-                            select new { 
-                            cat = g.Key,
-                            avg = g.Average(p => p.UnitPrice)
+                            select new {
+                                cat = g.Key,
+                                avg = g.Average(p => p.UnitPrice)
                             };
-            foreach(var item in avgPerCat)
+            foreach (var item in avgPerCat)
                 Console.WriteLine($"{item.cat}:{item.avg}");
             #endregion
             #endregion
             #region Set Operators
             #region 1
             var uniqueCat = (from p in pList
-                            select p.Category).Distinct();
+                             select p.Category).Distinct();
             foreach (var item in uniqueCat)
                 Console.WriteLine(item);
             #endregion
             #region 2
-            var uniqueFirstLetters= (from p in pList
-                                     select p.ProductName[0] ).Union
+            var uniqueFirstLetters = (from p in pList
+                                      select p.ProductName[0]).Union
                                      (from c in customers
                                       select c.CustomerName[0]).Distinct();
             foreach (var item in uniqueFirstLetters)
@@ -167,7 +167,7 @@ namespace Linq2
             #endregion
             #region 4
             var productOnlyFirstLetters = (from p in pList
-                                      select p.ProductName[0]).Except
+                                           select p.ProductName[0]).Except
                           (from c in customers
                            select c.CustomerName[0]);
             foreach (var item in productOnlyFirstLetters)
@@ -175,27 +175,27 @@ namespace Linq2
             #endregion
             #region 5
             var lastThreeChars = (from p in pList
-                                  select p.ProductName.Substring(p.ProductName.Length -3)).Concat
+                                  select p.ProductName.Substring(p.ProductName.Length - 3)).Concat
                           (from c in customers
-                           select c.CustomerName.Substring(c.CustomerName.Length -3));
+                           select c.CustomerName.Substring(c.CustomerName.Length - 3));
             foreach (var item in lastThreeChars)
                 Console.WriteLine(item);
             #endregion
             #endregion
             #region Partitioning Operators
             #region 1
-            var first3OrdersFromWashington= (from c in customers
-                                             where c.Region == "WA"
-                                             from o in c.Orders
-                                             select o).Take(3);
+            var first3OrdersFromWashington = (from c in customers
+                                              where c.Region == "WA"
+                                              from o in c.Orders
+                                              select o).Take(3);
             foreach (var item in first3OrdersFromWashington)
                 Console.WriteLine(item);
             #endregion
             #region 2
             var ExeptFrist2OrdersFromWashington = (from c in customers
-                                              where c.Region == "WA"
-                                              from o in c.Orders
-                                              select o).Skip(2);
+                                                   where c.Region == "WA"
+                                                   from o in c.Orders
+                                                   select o).Skip(2);
             foreach (var item in ExeptFrist2OrdersFromWashington)
                 Console.WriteLine(item);
 
@@ -208,7 +208,7 @@ namespace Linq2
             #endregion
             #region 4
             int[] nums = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
-            var res = nums.SkipWhile(num => num %3 !=0);
+            var res = nums.SkipWhile(num => num % 3 != 0);
             foreach (var item in res)
                 Console.WriteLine(item);
             #endregion
@@ -276,7 +276,7 @@ namespace Linq2
             #region 1
             List<int> nums2 = new List<int> { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
             var numberGroups = nums2.GroupBy(n => n % 5)
-                .Select(g => new { Remainder = g.Key,Numbers =g });
+                .Select(g => new { Remainder = g.Key, Numbers = g });
             foreach (var group in numberGroups)
             {
                 Console.WriteLine($"Numbers with a remainder of {group.Remainder} when divided by 5:");
@@ -288,12 +288,24 @@ namespace Linq2
             }
             #endregion
             #region 2
-            var wordGroups = words.GroupBy(w=> w[0]).OrderBy(g=>g.Key);
+            var wordGroups = words.GroupBy(w => w[0]).OrderBy(g => g.Key);
             foreach (var group in wordGroups)
             {
                 Console.WriteLine(group.Key);
                 foreach (var word in group)
                     Console.WriteLine(word);
+            }
+            #endregion
+            #region 3
+            String[] strArr = { "from", "salt", "earn", "last", "near", "form" };
+            var strGroups = strArr.GroupBy(
+                word => string.Concat(word.OrderBy(c => c))
+                );
+            foreach (var group in strGroups)
+            { 
+            foreach (var word in group)
+                    Console.WriteLine(word);
+                Console.WriteLine("...");
             }
             #endregion
             #endregion
