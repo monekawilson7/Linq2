@@ -324,6 +324,17 @@ namespace Linq2
             foreach (var word in wordCases)
                 Console.WriteLine($"Uppercase: {word.Upper}, Lowercase: {word.Lower}");
             #endregion
+            #region 3
+            var projectionResult = pList.Select(p => new
+            {
+                p.ProductName,
+                p.Category,
+                p.UnitPrice,
+                p.UnitsInStock
+            });
+            foreach(var item in projectionResult)
+                Console.WriteLine($"Name: {item.ProductName}, Category: {item.Category}, Price: {item.UnitPrice}, Stock: {item.UnitsInStock}");
+            #endregion
             #endregion
         }
     }
