@@ -1,5 +1,6 @@
 ﻿using ASSLINQ;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
@@ -268,6 +269,22 @@ namespace Linq2
                 {
                     Console.WriteLine($"{prod.ProductName}:{prod.UnitsInStock}");
                 }
+            }
+            #endregion
+            #endregion
+            #region Grouping Operators
+            #region 1
+            List<int> nums2 = new List<int> { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
+            var numberGroups = nums2.GroupBy(n => n % 5)
+                .Select(g => new { Remainder = g.Key,Numbers =g });
+            foreach (var group in numberGroups)
+            {
+                Console.WriteLine($"Numbers with a remainder of {group.Remainder} when divided by 5:");
+                foreach (var num in group.Numbers)
+                {
+                    Console.WriteLine(num);
+                }
+                Console.WriteLine();
             }
             #endregion
             #endregion
