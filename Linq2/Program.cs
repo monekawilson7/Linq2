@@ -287,6 +287,15 @@ namespace Linq2
                 Console.WriteLine();
             }
             #endregion
+            #region 2
+            var wordGroups = words.GroupBy(w=> w[0]).OrderBy(g=>g.Key);
+            foreach (var group in wordGroups)
+            {
+                Console.WriteLine(group.Key);
+                foreach (var word in group)
+                    Console.WriteLine(word);
+            }
+            #endregion
             #endregion
         }
     }
